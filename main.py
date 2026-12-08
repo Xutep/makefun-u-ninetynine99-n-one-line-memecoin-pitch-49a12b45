@@ -30,6 +30,10 @@ def main() -> None:
         raise ValueError("entry must not be empty")
     if text.isspace():
         raise ValueError("entry must not be only whitespace")
+    if "\n" in text or "\r" in text:
+        raise ValueError("entry must be exactly one line")
+    if any(ord(ch) < 0x20 for ch in text):
+        raise ValueError("entry must not contain control characters")
     if len(text) > MAX_CHARS:
         raise ValueError(
             f"entry is {len(text)} characters, over the {MAX_CHARS} limit"
